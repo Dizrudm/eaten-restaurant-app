@@ -1,0 +1,31 @@
+name: eaten_mobile
+description: A new Flutter project.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Maps
+  flutter_map: ^6.0.0
+  latlong2: ^0.9.0
+  # WE USE VERSION 12.0.0 HERE (STABLE)
+  geolocator: ^12.0.0
+  http: ^1.1.0
+  url_launcher: ^6.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+# THIS IS THE MAGIC FIX
+# We force the android part to use version 4.5.5 which DOES NOT have the bug.
+dependency_overrides:
+  geolocator_android: 4.5.5
+
+flutter:
+  uses-material-design: true
